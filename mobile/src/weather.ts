@@ -13,9 +13,32 @@ export function describe(code: number | null): { label: string; icon: string } {
 }
 
 export function backgroundFor(temp: number | null): string {
-  if (temp === null) return "#1e293b";
-  if (temp < 0) return "#1e3a5f";
-  if (temp < 12) return "#2b5876";
-  if (temp < 24) return "#3b82f6";
-  return "#f59e0b";
+  if (temp === null || !Number.isFinite(temp)) return "#1B3148";
+  if (temp < 0) return "#21395A";
+  if (temp < 12) return "#204563";
+  if (temp < 24) return "#235578";
+  return "#60442F";
+}
+
+export function formatTopic(topic?: string): string {
+  const label = topic?.trim();
+  if (!label) return "Stație meteo";
+  if (["cluj", "cluj-napoca"].includes(label.toLowerCase())) return "Cluj-Napoca";
+  return label;
+}
+
+export function formatValue(value: number | null | undefined, unit: string): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  return value.toLocaleString("ro-RO", { maximumFractionDigits: 1 }) + " " + unit;
+}
+
+export function formatReadingTime(timestamp: string, timeOnly = false): string {
+  const date = new Date(timestamp);
+  if (!Number.isFinite(date.getTime())) return "—";
+
+  return date.toLocaleString("ro-RO", {
+    ...(timeOnly ? {} : { day: "2-digit", month: "short" }),
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
